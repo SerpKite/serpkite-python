@@ -451,7 +451,7 @@ class AssistantParams(TypedDict, total=False):
     """Accept a cached answer up to this many seconds old (half price; answers are cached for at
     most an hour)."""
     timeout_ms: Optional[int]
-    """Give up after this many milliseconds (5000-90000, default 90000): the request then fails
+    """Give up after this many milliseconds (5000-118000, default 118000): the request then fails
     with 503 ``upstream_timeout`` and costs nothing. Set it about a second under your own timeout."""
 
 
@@ -468,7 +468,7 @@ class ChatGPTParams(TypedDict, total=False):
     include_html: Optional[bool]
     max_age: Optional[int]
     timeout_ms: Optional[int]
-    """Give up after this many milliseconds (5000-90000); see :class:`AssistantParams`."""
+    """Give up after this many milliseconds (5000-118000); see :class:`AssistantParams`."""
 
 
 class MonitorSearchParams(TypedDict, total=False):

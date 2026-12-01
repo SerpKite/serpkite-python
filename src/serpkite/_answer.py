@@ -30,7 +30,7 @@ ANSWER_WAIT = 100.0
 the first byte, then the model writes (the API answers within Cloudflare's 100 s)."""
 
 ASSISTANT_WAIT = 120.0
-"""Minimum HTTP timeout of the AI assistant endpoints (seconds): answers take 10-90 s."""
+"""Minimum HTTP timeout of the AI assistant endpoints (seconds): answers take 10-120 s."""
 
 
 def schema_dict(schema: Optional[Schema]) -> Optional[dict[str, Any]]:

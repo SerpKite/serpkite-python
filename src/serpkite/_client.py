@@ -329,7 +329,7 @@ class SerpKite:
         self, path: str, prompt: str, params: Mapping[str, Any], fmt: Optional[str], fields: Optional[str]
     ) -> Any:
         # Billed even when the response is lost: no retry on 5xx or a read timeout (failed,
-        # refused and empty answers are free), and each attempt waits for a 10-90 s answer.
+        # refused and empty answers are free), and each attempt waits for a 10-120 s answer.
         body = vertical_body(assistant_body(prompt, params), fmt, fields)
         response = self._send("POST", path, body, idempotent=False, min_timeout=ASSISTANT_WAIT)
         return parse_body(response, AssistantResponse, fmt, fields)
@@ -985,7 +985,7 @@ class SerpKite:
 
         ``web_search`` (default ``True``) makes ChatGPT search the web; ``country`` asks from an
         exit in that country. ``track`` (brands and domains) adds ``mentions``. Answers take
-        20-90 s: each attempt waits at least 120 s and is retried only on 429 (failed, refused
+        20-120 s: each attempt waits at least 120 s and is retried only on 429 (failed, refused
         and empty answers are free; a lost response is billed). ``format="markdown"`` returns a
         ``str``; ``format="compact"`` or ``fields=...`` a plain ``dict``."""
         return self._assistant("/v1/chatgpt", prompt, params, format, fields)
@@ -1035,7 +1035,7 @@ class SerpKite:
         **params: Unpack[AssistantParams],
     ) -> Union[AssistantResponse, str, dict[str, Any]]:
         """Ask Google Gemini as a logged-out user (3 credits): the answer with the sources it
-        grounded on. Grounded answers take 40-90 s. See :meth:`chatgpt` for the response,
+        grounded on. Grounded answers take 40-120 s. See :meth:`chatgpt` for the response,
         ``track``, timeouts, retries and ``format``."""
         return self._assistant("/v1/gemini", prompt, params, format, fields)
 
@@ -1604,7 +1604,7 @@ class AsyncSerpKite:
         self, path: str, prompt: str, params: Mapping[str, Any], fmt: Optional[str], fields: Optional[str]
     ) -> Any:
         # Billed even when the response is lost: no retry on 5xx or a read timeout (failed,
-        # refused and empty answers are free), and each attempt waits for a 10-90 s answer.
+        # refused and empty answers are free), and each attempt waits for a 10-120 s answer.
         body = vertical_body(assistant_body(prompt, params), fmt, fields)
         response = await self._send("POST", path, body, idempotent=False, min_timeout=ASSISTANT_WAIT)
         return parse_body(response, AssistantResponse, fmt, fields)

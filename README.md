@@ -308,7 +308,7 @@ if serp.ai_overview:
 
 - Prices per answer: ChatGPT 4, Gemini 3, Copilot 3, AI Mode 2, Brave AI 2 credits (the same in
   batches; `max_age` cache hits half). Failed, refused and empty answers are free.
-- Answers take 10-90 s: each attempt waits at least 120 s (raised from the client `timeout`) and
+- Answers take 10-120 s: each attempt waits at least 120 s (raised from the client `timeout`) and
   is retried only on 429 (a lost response is still billed).
 - `web_search` (default `True`) is ChatGPT only; `language` isn't taken by ChatGPT.
 - Run many prompts with `sk.batches.create("chatgpt", [{"prompt": …}, …])`, or track an answer
@@ -494,7 +494,7 @@ agent = Agent(role="Brand analyst", goal="See what AI assistants recommend", bac
 
 `assistant` is `chatgpt` (default), `gemini`, `copilot`, `ai_mode` or `brave_ai`; the agent sets
 only `prompt`. `language` isn't taken by ChatGPT, and `web_search` is ChatGPT only. Answers take
-10-90 s and cost 2-4 credits (see [AI assistants](#ai-assistants)).
+10-120 s and cost 2-4 credits (see [AI assistants](#ai-assistants)).
 
 ## LangChain
 
