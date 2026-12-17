@@ -1066,6 +1066,10 @@ class Meta(BaseModel):
     """
     Pages of a `num` above 10 that could not be retrieved, for example because Google refused them. Absent when every page was retrieved or Google ended the results, so a short result without this field is all Google returned. The pages are not billed, and positions after a missing middle page are shifted.
     """
+    depth_limited: bool | None = None
+    """
+    Present and `true` when Google asked to sign in instead of showing the next results page. Since 2026-12-16 Google shows signed-out visitors 3 pages of web results (about 30), so `/v1/search` on Google stops there: `num` above 30 returns what those pages hold, and `page` above 3 returns empty `results`. There may be more results that SerpKite can't see. Only the pages returned are billed. Absent when Google ended the results itself.
+    """
     similar_results_hidden: bool | None = None
     """
     Present and `true` when Google said it hid results very similar to those shown and ended the results early. Nothing was lost in collection, but Google's answer for this query can differ between requests, so a later request may return more. Such a result is not cached.
@@ -1810,6 +1814,9 @@ class RankRequest(BaseModel):
     Domain to find, e.g. "example.com" (subdomains match)
     """
     num: int | None = 100
+    """
+    Depth to check. Google shows about 30 results (3 pages) at most, so 30, 50 and 100 check the same ones; only pages returned are billed
+    """
     country: str | None = None
     language: str | None = None
     location: str | None = None
@@ -1825,7 +1832,7 @@ class RankResponse(BaseModel):
     domain: str
     position: int | None
     """
-    Best organic position
+    Best organic position, null when not in the `checked` results. With `meta.depth_limited` that means not in Google's first 3 pages, not unranked
     """
     matches: list[Match]
     checked: int
@@ -2208,9 +2215,12 @@ class SearchRequest(BaseModel):
     """
     num: Annotated[int | None, Field(ge=1, le=100)] = 10
     """
-    1–100. Up to 10 returns one page (10 results, 1 credit; trim it yourself for fewer). Above 10 on search and news is the depth bundle (7 credits for 100; values between round up to whole pages). On images a page is a block of up to 100 images (1 credit) and num (default 100) is how many of them to return; `page` moves to the next block. Other verticals return one page as the engine serves it: up to 10 on Google (shopping cards come 40-55 to a page, and Brave and DuckDuckGo news and videos up to about 60), for 1 credit. Trim it yourself
+    1–100. Up to 10 returns one page (10 results, 1 credit; trim it yourself for fewer). Above 10 on search and news is the depth bundle (7 credits for 100; values between round up to whole pages); Google web search holds at most 3 pages, about 30 results, for 3 credits (see `meta.depth_limited`). On images a page is a block of up to 100 images (1 credit) and num (default 100) is how many of them to return; `page` moves to the next block. Other verticals return one page as the engine serves it: up to 10 on Google (shopping cards come 40-55 to a page, and Brave and DuckDuckGo news and videos up to about 60), for 1 credit. Trim it yourself
     """
     page: Annotated[int | None, Field(ge=1, le=10)] = 1
+    """
+    On /v1/search, Google has 3 pages: later ones come back empty and free, with `meta.depth_limited`. Other verticals and providers page further
+    """
     time: str | None = None
     """
     Only results from the last hour/day/… (search, news, images, videos, shopping). A fallback engine without that window is skipped, never answered unfiltered

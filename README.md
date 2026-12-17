@@ -411,7 +411,7 @@ answer as one result (`MonitorAnswer.model_validate(run.results[0])`: `text`, `m
 `sources`, `new_sources` (links not seen in earlier runs), `search_queries`, `products` and, with
 `track`, `mentions`); its `monitor.results` webhook carries `prompt` instead of `q`.
 
-Each search run costs what its search costs (1 credit per 10 results, `num` 100 is 7; empty and failed runs are free) and reports only results
+Each search run costs what its search costs (1 credit per 10 results, at most 3 on Google web search; empty and failed runs are free) and reports only results
 it hasn't seen before (among the top `num`). Without a `webhook_url`, read new results from
 `monitors.runs`. A monitor pauses itself after 10 failed runs in a row; `update(id, active=True)`
 resumes it. `webhook_url=""` removes the webhook; a changed search reports every result as new once.

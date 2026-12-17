@@ -1457,6 +1457,7 @@ class SerpKite:
     def rank(self, q: str, domain: str, **params: Unpack[RankParams]) -> RankResponse:
         """Position of ``domain`` (subdomains match) for ``q`` in the top ``num`` results (default 100).
 
+        Google shows about 30 results at most (``res.meta.depth_limited``).
         ``res.position`` is ``None`` when the domain isn't in the checked results.
         """
         body = clean({"q": q, "domain": domain, **params})
@@ -2675,6 +2676,7 @@ class AsyncSerpKite:
     async def rank(self, q: str, domain: str, **params: Unpack[RankParams]) -> RankResponse:
         """Position of ``domain`` (subdomains match) for ``q`` in the top ``num`` results (default 100).
 
+        Google shows about 30 results at most (``res.meta.depth_limited``).
         ``res.position`` is ``None`` when the domain isn't in the checked results.
         """
         body = clean({"q": q, "domain": domain, **params})
